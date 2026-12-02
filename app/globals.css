@@ -1,10 +1,107 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #14213d;
+  --color-muted: #5b6475;
+  --color-line: #dce1e8;
+  --color-canvas: #f5f7fa;
+  --color-surface: #ffffff;
+  /* Grounded / cited */
+  --color-verified: #0e7c86;
+  --color-verified-soft: #e2f3f4;
+  /* Not covered by the docs */
+  --color-caution: #b45309;
+  --color-caution-soft: #fdf3e6;
+  --color-danger: #b42318;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
 }
 
 body {
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-verified);
+  outline-offset: 2px;
+}
+
+/* Answer typography (react-markdown output) */
+.answer {
+  line-height: 1.65;
+}
+.answer > * + * {
+  margin-top: 0.75rem;
+}
+.answer ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.answer ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.answer li + li {
+  margin-top: 0.25rem;
+}
+.answer strong {
+  font-weight: 600;
+}
+.answer code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+}
+.answer pre {
+  overflow-x: auto;
+  background: #0f1b33;
+  color: #e6edf7;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+}
+.answer pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.answer table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.answer th,
+.answer td {
+  border: 1px solid var(--color-line);
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+}
+
+@keyframes source-flash {
+  from {
+    background-color: var(--color-verified-soft);
+  }
+  to {
+    background-color: var(--color-surface);
+  }
+}
+.source-flash {
+  animation: source-flash 1.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-flash {
+    animation: none;
+  }
 }

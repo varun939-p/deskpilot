@@ -1,26 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Public_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const publicSans = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DeskPilot — grounded AI support assistant",
+  title: "DeskPilot — answers from your help docs, with sources",
   description:
-    "Answers customer questions from help docs with cited sources, and says so when the docs don't cover it.",
+    "A support assistant that answers only from the help center, cites every claim, and says so when the docs don't cover a question.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f172a",
+  themeColor: "#14213d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-slate-50 text-slate-900">{children}</body>
+    <html lang="en" className={`${publicSans.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+      <body className="min-h-full bg-canvas text-ink">{children}</body>
     </html>
   );
 }
