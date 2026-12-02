@@ -1,7 +1,7 @@
-import postgres from "postgres";
+import postgres, { type Sql } from "postgres";
 import { requireEnv } from "@/lib/env";
 
-let client: postgres.Sql | undefined;
+let client: Sql | undefined;
 
 /**
  * Shared postgres.js client. All queries use tagged templates, so every value
@@ -9,8 +9,9 @@ let client: postgres.Sql | undefined;
  *
  * `prepare: false` keeps it compatible with Neon's PgBouncer pooler
  * (transaction mode), which is what serverless functions should connect to.
+ * Note: postgres.js returns `bigint` columns as strings (no precision loss).
  */
-export function db(): postgres.Sql {
+export function db(): Sql {
   client ??= postgres(requireEnv("DATABASE_URL"), {
     max: 5,
     idle_timeout: 20,
