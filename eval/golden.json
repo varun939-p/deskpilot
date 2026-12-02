@@ -1,0 +1,359 @@
+[
+  {
+    "id": "np-01",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "I'm getting ERR_UPI_303 when I try to pay. What does it mean and what should I do?",
+    "expected": [{ "source": "upi-payments.md", "contains": "Three incorrect PIN entries have locked" }],
+    "reference_answer": "ERR_UPI_303 means your UPI PIN is locked because of three incorrect PIN entries; the lock lasts 24 hours. Wait for the 24-hour lock to end, then reset your PIN with your linked bank's debit card if you're unsure of it."
+  },
+  {
+    "id": "np-02",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "What does ERR_CRYPTO_705 mean on a crypto withdrawal?",
+    "expected": [{ "source": "crypto-withdrawals.md", "contains": "The address format doesn't match the network" }],
+    "reference_answer": "ERR_CRYPTO_705 means the destination address format doesn't match the network you selected. Confirm which network the destination wallet uses and pick the matching network."
+  },
+  {
+    "id": "np-03",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "My account closure request failed with ERR_ACC_908. Why?",
+    "expected": [{ "source": "account-closure.md", "contains": "Sell your remaining crypto or withdraw it" }],
+    "reference_answer": "ERR_ACC_908 means your crypto balance isn't zero. Sell your remaining crypto or withdraw it to a whitelisted address, then restart the closure."
+  },
+  {
+    "id": "np-04",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "What does ERR_WD_253 mean when I try to transfer money from my wallet to my bank?",
+    "expected": [{ "source": "wallet-to-bank-transfers.md", "contains": "would take your total for the day" }],
+    "reference_answer": "ERR_WD_253 means the daily withdrawal limit is exceeded: the transfer would take your total for the day above ₹2,00,000. Send a smaller amount that fits within the remaining limit, or transfer the rest the next day."
+  },
+  {
+    "id": "np-05",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "My wallet top-up was rejected with ERR_TOPUP_209. What does that error mean?",
+    "expected": [{ "source": "wallet-top-up.md", "contains": "added the maximum allowed for this month" }],
+    "reference_answer": "ERR_TOPUP_209 means your monthly load limit is reached (₹10,000 at Min-KYC, ₹2,00,000 at Full KYC). Wait for the monthly limit to reset, or upgrade to Full KYC if you're on Min-KYC."
+  },
+  {
+    "id": "np-06",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "What does ERR_CB_601 mean when I try to raise a chargeback?",
+    "expected": [{ "source": "chargebacks.md", "contains": "More than 120 days have passed" }],
+    "reference_answer": "ERR_CB_601 means the chargeback window has expired: more than 120 days have passed since the card transaction, so a chargeback can't be filed. Ask the merchant directly for a refund, or contact support if you think the transaction date shown is wrong."
+  },
+  {
+    "id": "np-07",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "The app shows ERR_2FA_804. How long until I can try my 2FA code again?",
+    "expected": [{ "source": "two-factor-authentication.md", "contains": "2FA is locked for 30 minutes" }],
+    "reference_answer": "ERR_2FA_804 means too many incorrect codes were entered, so 2FA is locked for 30 minutes. Wait 30 minutes before trying again; meanwhile check your phone's time sync or have a backup code ready."
+  },
+  {
+    "id": "np-08",
+    "tenant": "novapay",
+    "category": "exact_term",
+    "question": "I scanned a shop's code and got ERR_QR_350. What went wrong?",
+    "expected": [{ "source": "merchant-qr-payments.md", "contains": "passed its 5-minute validity" }],
+    "reference_answer": "ERR_QR_350 means the QR code is invalid or is a dynamic QR that has passed its 5-minute validity. Ask the merchant to generate a new QR code and scan it promptly, or pay by entering the merchant's UPI ID manually."
+  },
+  {
+    "id": "np-09",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "When I take my photo during ID verification, the app keeps saying it can't confirm I'm a real person. What am I doing wrong?",
+    "expected": [{ "source": "kyc-verification.md", "contains": "Remove sunglasses, caps or masks" }],
+    "reference_answer": "The selfie liveness check is failing (ERR_KYC_112). Remove sunglasses, caps or masks, face a light source, keep your face within the outline and follow each prompt; photos of photos or screens will fail."
+  },
+  {
+    "id": "np-10",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "Can I send money from my NovaPay balance straight into my brother's bank account?",
+    "expected": [{ "source": "wallet-to-bank-transfers.md", "contains": "to a family member's or friend's account" }],
+    "reference_answer": "No. Wallet-to-bank transfers only go to a bank account in your own name, matched against your KYC name; to pay other people, use UPI instead."
+  },
+  {
+    "id": "np-11",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "It's Sunday and tomorrow is a bank holiday. If I move money from my NovaPay balance to my own bank account now, will it arrive today?",
+    "expected": [{ "source": "wallet-to-bank-transfers.md", "contains": "including weekends and bank holidays" }],
+    "reference_answer": "Yes. Every wallet-to-bank transfer is sent instantly over IMPS, 24x7, including weekends and bank holidays."
+  },
+  {
+    "id": "np-12",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "I asked to shut down my NovaPay account two days ago but I've changed my mind. Is it too late?",
+    "expected": [{ "source": "account-closure.md", "contains": "your closure is cancelled" }],
+    "reference_answer": "No. A 7-day cooling-off period follows the closure request; log in to the app within those 7 days and the closure is cancelled. Once 7 days pass without a login, the closure is final."
+  },
+  {
+    "id": "np-13",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "Why does the NovaPay app make me unlock it again whenever I leave it alone for a few minutes?",
+    "expected": [{ "source": "account-security.md", "contains": "locks itself after 5 minutes of inactivity" }],
+    "reference_answer": "The app automatically locks itself after 5 minutes of inactivity, so you must unlock it again before viewing your balance or making payments."
+  },
+  {
+    "id": "np-14",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "I've built up 700 reward points from shopping. How much money is that and where does it go?",
+    "expected": [{ "source": "novapoints-rewards.md", "contains": "NovaPoints are redeemed as NovaPay wallet credit" }],
+    "reference_answer": "Every 100 NovaPoints are worth ₹10, so 700 points are worth ₹70, redeemed as credit to your NovaPay wallet balance."
+  },
+  {
+    "id": "np-15",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "I updated my email in the app, but my account still shows the old address. Why?",
+    "expected": [{ "source": "profile-updates.md", "contains": "your old email address stays on file" }],
+    "reference_answer": "The new email address must be confirmed by opening the verification link sent to it; until you click that link, your old email address stays on file."
+  },
+  {
+    "id": "np-16",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "Could one dishonest NovaPay staff member move my coins out without anyone else signing off?",
+    "expected": [{ "source": "crypto-custody.md", "contains": "No single person, including any NovaPay employee" }],
+    "reference_answer": "No. Keys are secured with multi-party computation split into 5 key shards held by separate teams, and any 3 of the 5 must approve a transaction (3-of-5), so no single person, including any NovaPay employee, can move customer funds alone."
+  },
+  {
+    "id": "np-17",
+    "tenant": "novapay",
+    "category": "paraphrase",
+    "question": "Can my 16-year-old son sign up for his own NovaPay account?",
+    "expected": [{ "source": "account-creation.md", "contains": "Be 18 years of age or older." }],
+    "reference_answer": "No. To register you must be 18 years of age or older, and also have an active Indian mobile number that can receive SMS and a valid PAN."
+  },
+  {
+    "id": "np-18",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "I'm moving SOL into NovaPay from another exchange and will later send it to a wallet address I'm adding to my address book today. How many confirmations does the deposit need, and when can I first withdraw to that new address?",
+    "expected": [
+      { "source": "crypto-deposits.md", "contains": "NovaPay can't speed up confirmations" },
+      { "source": "crypto-withdrawals.md", "contains": "A newly whitelisted address has a 24-hour cooldown" }
+    ],
+    "reference_answer": "A SOL deposit is credited after 32 confirmations on the Solana network. A newly whitelisted withdrawal address has a 24-hour cooldown, so you can first withdraw to it 24 hours after adding it."
+  },
+  {
+    "id": "np-19",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "Before closing my account I want to withdraw about ₹7 lakh worth of crypto in a single day. Will that withdrawal be delayed, and after the account is closed, how soon could I open a new one with the same PAN?",
+    "expected": [
+      { "source": "crypto-withdrawals.md", "contains": "the request goes to manual review" },
+      { "source": "account-closure.md", "contains": "once 30 days have passed since closure" }
+    ],
+    "reference_answer": "Withdrawals adding up to more than ₹5,00,000 equivalent within 24 hours go to manual review, which can take up to 4 hours. A closed account can't be reopened, but you can open a new account with the same PAN once 30 days have passed since closure (it starts at Min-KYC)."
+  },
+  {
+    "id": "np-20",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "My phone was just stolen. Who should I contact so the thief can't receive my SMS codes, and how many backup codes should I have saved when I first set up 2FA?",
+    "expected": [
+      { "source": "lost-or-stolen-phone.md", "contains": "ask them to block the SIM" },
+      { "source": "two-factor-authentication.md", "contains": "NovaPay generates 10 one-time backup codes" }
+    ],
+    "reference_answer": "Contact your mobile operator and ask them to block the SIM so no one can receive SMS OTPs sent to your number. When you set up 2FA, NovaPay generated 10 one-time backup codes, each usable only once."
+  },
+  {
+    "id": "np-21",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "How long does a QR code shown on a shop's payment screen for my bill stay valid, compared with how long a money request someone sends to my UPI ID stays open?",
+    "expected": [
+      { "source": "merchant-qr-payments.md", "contains": "A dynamic QR code is valid" },
+      { "source": "upi-payments.md", "contains": "Collect requests expire 30 minutes" }
+    ],
+    "reference_answer": "A dynamic QR code (generated for one specific bill with the amount pre-filled) is valid for only 5 minutes after it's created. A UPI collect request expires 30 minutes after it's raised."
+  },
+  {
+    "id": "np-22",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "One of my payments failed with ERR_TXN_500 and another has been stuck as Pending for a while. When can I retry the failed one, and how long do pending payments usually take to resolve?",
+    "expected": [
+      { "source": "failed-transactions.md", "contains": "safe to retry, but wait 15 minutes first" },
+      { "source": "pending-transactions.md", "contains": "Most pending transactions resolve" }
+    ],
+    "reference_answer": "ERR_TXN_500 is safe to retry, but wait 15 minutes first. Most pending transactions resolve within 2 hours and the final status is always confirmed within 48 hours, so don't retry the pending one."
+  },
+  {
+    "id": "np-23",
+    "tenant": "novapay",
+    "category": "multi_hop",
+    "question": "A merchant has agreed to refund ₹3,000 on a NovaPay card purchase. Under the current refund policy, where does that money go and how long will it take? And if I had raised a chargeback instead and the merchant won, what would happen to any provisional credit?",
+    "expected": [
+      { "source": "refund-policy-v2-2025.md", "contains": "goes back to your original payment source" },
+      { "source": "chargebacks.md", "contains": "any provisional credit you received is reversed" }
+    ],
+    "reference_answer": "Under Refund Policy v2.0, refunds above ₹2,000 go back to the original payment source, which takes 5–7 business days (only refunds up to ₹2,000 can be credited instantly to the wallet). In a chargeback, if the merchant wins, any provisional credit you received is reversed."
+  },
+  {
+    "id": "np-24",
+    "tenant": "novapay",
+    "category": "freshness",
+    "question": "I paid a merchant through NovaPay last week. How many days do I have to ask for a refund?",
+    "expected": [{ "source": "refund-policy-v2-2025.md", "contains": "You can request a refund within" }],
+    "reference_answer": "Under the current Refund Policy v2.0 (effective 1 April 2025), you can request a refund within 45 days of the transaction date."
+  },
+  {
+    "id": "np-25",
+    "tenant": "novapay",
+    "category": "freshness",
+    "question": "For a payment I made back in 2024, how long did I have to request a refund under the policy that applied at the time?",
+    "expected": [{ "source": "refund-policy-v1-2023.md", "contains": "A refund had to be requested within" }],
+    "reference_answer": "Transactions made before 1 April 2025 fall under Refund Policy v1.0 (2023), which required a refund to be requested within 30 days of the transaction date."
+  },
+  {
+    "id": "np-26",
+    "tenant": "novapay",
+    "category": "freshness",
+    "question": "How is NovaPay's current refund policy different from the 2023 version?",
+    "expected": [{ "source": "refund-policy-v2-2025.md", "contains": "In short: you get more time to ask" }],
+    "reference_answer": "v2.0 (from 1 April 2025) extends the request window from 30 to 45 days; refunds go back to the original payment source in 5–7 business days or instantly to the wallet for amounts up to ₹2,000, instead of wallet-only within 10 business days; fees are refunded when caused by a NovaPay error or failed transaction (never under v1.0); and partial refunds are now supported. Executed crypto orders remain non-refundable."
+  },
+  {
+    "id": "np-27",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "Does NovaPay offer personal loans, and what interest rate would I pay?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "np-28",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "What interest rate does NovaPay pay if I keep my money in a savings pot or fixed deposit?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "np-29",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "Can I buy shares or mutual funds through the NovaPay app?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "np-30",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "Can I add my NovaPay Visa card to Apple Pay or Google Pay?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "np-31",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "Where is the nearest NovaPay branch I can visit in person?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "np-32",
+    "tenant": "novapay",
+    "category": "unanswerable",
+    "question": "Do I get a referral bonus for inviting friends to join NovaPay?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "fa-01",
+    "tenant": "fastapi",
+    "category": "exact_term",
+    "question": "In CORSMiddleware, what does allow_methods default to, and how do you allow every standard HTTP method?",
+    "expected": [{ "source": "cors.md", "contains": "list of HTTP methods that should be allowed" }],
+    "reference_answer": "allow_methods defaults to ['GET']; set it to ['*'] to allow all standard methods."
+  },
+  {
+    "id": "fa-02",
+    "tenant": "fastapi",
+    "category": "exact_term",
+    "question": "If I raise HTTPException(status_code=404, detail=\"Item not found\") for a missing item, what does the client receive, and does detail have to be a string?",
+    "expected": [{ "source": "handling-errors.md", "contains": "will receive an HTTP status code of 404" }],
+    "reference_answer": "The client gets HTTP status 404 with the JSON body {\"detail\": \"Item not found\"}. detail can be any JSON-convertible value, such as a dict or a list, not only a str."
+  },
+  {
+    "id": "fa-03",
+    "tenant": "fastapi",
+    "category": "exact_term",
+    "question": "What advantages does UploadFile have over declaring an uploaded file parameter as bytes?",
+    "expected": [{ "source": "request-files.md", "contains": "up to a maximum size limit" }],
+    "reference_answer": "UploadFile doesn't require File() as the default value, uses a spooled file (kept in memory up to a maximum size, then stored on disk) so large files don't consume all memory, exposes metadata like filename and content_type, and has an async file-like interface backed by a SpooledTemporaryFile."
+  },
+  {
+    "id": "fa-04",
+    "tenant": "fastapi",
+    "category": "paraphrase",
+    "question": "I have a route that returns the logged-in user at /users/me and another at /users/{user_id}, but requests to /users/me end up in the second handler with user_id set to \"me\". How do I fix that?",
+    "expected": [{ "source": "path-params.md", "contains": "are evaluated in order" }],
+    "reference_answer": "Path operations are evaluated in order, so declare the fixed /users/me path operation before the /users/{user_id} one."
+  },
+  {
+    "id": "fa-05",
+    "tenant": "fastapi",
+    "category": "paraphrase",
+    "question": "How can I time how long every request takes to handle and send that duration back to the client in a response header?",
+    "expected": [{ "source": "middleware.md", "contains": "you could add a custom header" }],
+    "reference_answer": "Add a middleware with @app.middleware(\"http\") that records time.perf_counter() before awaiting call_next(request), then sets a custom header such as X-Process-Time on the returned response with the elapsed time."
+  },
+  {
+    "id": "fa-06",
+    "tenant": "fastapi",
+    "category": "paraphrase",
+    "question": "My sign-up endpoint receives a user's password, and I don't want that password echoed back in the reply. What's the right way to strip it out?",
+    "expected": [{ "source": "response-model.md", "contains": "take care of filtering out all the data" }],
+    "reference_answer": "Declare a separate output model without the password (e.g. UserOut) as the response_model (or annotate the return type with a base class that lacks it); FastAPI filters out all data not declared in the output model."
+  },
+  {
+    "id": "fa-07",
+    "tenant": "fastapi",
+    "category": "paraphrase",
+    "question": "My endpoint has to send a notification email, but I want it to reply to the client immediately rather than make them wait for the email to go out. How do I do that?",
+    "expected": [{ "source": "background-tasks.md", "contains": "pass your task function to the" }],
+    "reference_answer": "Declare a parameter of type BackgroundTasks in the path operation function and call background_tasks.add_task(func, *args, **kwargs); FastAPI runs the task after returning the response."
+  },
+  {
+    "id": "fa-08",
+    "tenant": "fastapi",
+    "category": "multi_hop",
+    "question": "I'm protecting a route with OAuth2PasswordBearer through Depends. Should I call the dependency (add parentheses) when I pass it to Depends, and what status code does FastAPI return if the request has no Authorization header?",
+    "expected": [
+      { "source": "dependencies/index.md", "contains": "you just pass it as a parameter to" },
+      { "source": "security/first-steps.md", "contains": "respond with a 401 status code error" }
+    ],
+    "reference_answer": "Don't call it: pass the dependency itself without parentheses, e.g. Depends(oauth2_scheme), and FastAPI calls it for you. If there is no Authorization header or no Bearer token, OAuth2PasswordBearer responds directly with a 401 (UNAUTHORIZED) error."
+  },
+  {
+    "id": "fa-09",
+    "tenant": "fastapi",
+    "category": "unanswerable",
+    "question": "How do I add a WebSocket endpoint to my FastAPI app for real-time chat?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  },
+  {
+    "id": "fa-10",
+    "tenant": "fastapi",
+    "category": "unanswerable",
+    "question": "How do I add per-client rate limiting, such as 100 requests per minute per IP address, to a FastAPI app?",
+    "expected": [],
+    "reference_answer": "Not covered by the docs."
+  }
+]

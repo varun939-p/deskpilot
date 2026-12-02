@@ -1,0 +1,2437 @@
+{
+  "summary": {
+    "date": "2026-12-02",
+    "config": {
+      "llm": "openai/gpt-oss-120b",
+      "judge": "openai/gpt-oss-20b",
+      "embedding": "embed-v4.0 (1024d)",
+      "reranker": "rerank-v3.5",
+      "candidatesPerSearch": 30,
+      "rrfK": 60,
+      "contextChunks": 5,
+      "chunking": {
+        "minTokens": 400,
+        "maxTokens": 600,
+        "overlapTokens": 80
+      },
+      "refusalThreshold": 0.28
+    },
+    "goldenSet": {
+      "total": 42,
+      "answerable": 34,
+      "byTenant": {
+        "novapay": 32,
+        "fastapi": 10
+      }
+    },
+    "retrieval": {
+      "vector": {
+        "questions": 34,
+        "recall5": 1,
+        "mrr10": 0.868,
+        "p50Ms": 118,
+        "p95Ms": 130,
+        "byCategory": {
+          "exact_term": {
+            "n": 11,
+            "recall5": 1,
+            "mrr10": 0.955
+          },
+          "paraphrase": {
+            "n": 13,
+            "recall5": 1,
+            "mrr10": 0.821
+          },
+          "multi_hop": {
+            "n": 7,
+            "recall5": 1,
+            "mrr10": 0.857
+          },
+          "freshness": {
+            "n": 3,
+            "recall5": 1,
+            "mrr10": 0.778
+          }
+        }
+      },
+      "hybrid": {
+        "questions": 34,
+        "recall5": 1,
+        "mrr10": 0.863,
+        "p50Ms": 119,
+        "p95Ms": 232,
+        "byCategory": {
+          "exact_term": {
+            "n": 11,
+            "recall5": 1,
+            "mrr10": 0.909
+          },
+          "paraphrase": {
+            "n": 13,
+            "recall5": 1,
+            "mrr10": 0.795
+          },
+          "multi_hop": {
+            "n": 7,
+            "recall5": 1,
+            "mrr10": 1
+          },
+          "freshness": {
+            "n": 3,
+            "recall5": 1,
+            "mrr10": 0.667
+          }
+        }
+      },
+      "hybrid_rerank": {
+        "questions": 34,
+        "recall5": 1,
+        "mrr10": 0.887,
+        "p50Ms": 841,
+        "p95Ms": 1356,
+        "byCategory": {
+          "exact_term": {
+            "n": 11,
+            "recall5": 1,
+            "mrr10": 1
+          },
+          "paraphrase": {
+            "n": 13,
+            "recall5": 1,
+            "mrr10": 0.846
+          },
+          "multi_hop": {
+            "n": 7,
+            "recall5": 1,
+            "mrr10": 0.929
+          },
+          "freshness": {
+            "n": 3,
+            "recall5": 1,
+            "mrr10": 0.556
+          }
+        }
+      }
+    },
+    "refusal": {
+      "atConfiguredThreshold": {
+        "threshold": 0.28,
+        "unanswerableRefused": 4,
+        "unanswerableTotal": 8,
+        "answerableRefused": 0,
+        "answerableTotal": 34,
+        "balancedAccuracy": 0.75
+      },
+      "endToEndUnanswerableRefused": 8,
+      "unanswerableTotal": 8,
+      "secondGate": [
+        {
+          "id": "np-28",
+          "answer": "I couldn't find this in the docs.",
+          "llmRefused": true
+        },
+        {
+          "id": "np-29",
+          "answer": "I couldn't find this in the docs.",
+          "llmRefused": true
+        },
+        {
+          "id": "np-31",
+          "answer": "I couldn't find this in the docs.",
+          "llmRefused": true
+        },
+        {
+          "id": "fa-10",
+          "answer": "I couldn't find this in the docs.",
+          "llmRefused": true
+        }
+      ],
+      "recommended": {
+        "threshold": 0.28,
+        "unanswerableRefused": 4,
+        "unanswerableTotal": 8,
+        "answerableRefused": 0,
+        "answerableTotal": 34,
+        "balancedAccuracy": 0.75
+      },
+      "sweep": [
+        {
+          "threshold": 0.1,
+          "unanswerableRefused": 0,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.5
+        },
+        {
+          "threshold": 0.15,
+          "unanswerableRefused": 0,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.5
+        },
+        {
+          "threshold": 0.2,
+          "unanswerableRefused": 2,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.625
+        },
+        {
+          "threshold": 0.22,
+          "unanswerableRefused": 2,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.625
+        },
+        {
+          "threshold": 0.24,
+          "unanswerableRefused": 2,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.625
+        },
+        {
+          "threshold": 0.26,
+          "unanswerableRefused": 3,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.6875
+        },
+        {
+          "threshold": 0.28,
+          "unanswerableRefused": 4,
+          "unanswerableTotal": 8,
+          "answerableRefused": 0,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.75
+        },
+        {
+          "threshold": 0.3,
+          "unanswerableRefused": 4,
+          "unanswerableTotal": 8,
+          "answerableRefused": 1,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.7352941176470589
+        },
+        {
+          "threshold": 0.35,
+          "unanswerableRefused": 4,
+          "unanswerableTotal": 8,
+          "answerableRefused": 1,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.7352941176470589
+        },
+        {
+          "threshold": 0.4,
+          "unanswerableRefused": 5,
+          "unanswerableTotal": 8,
+          "answerableRefused": 2,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.7830882352941176
+        },
+        {
+          "threshold": 0.45,
+          "unanswerableRefused": 6,
+          "unanswerableTotal": 8,
+          "answerableRefused": 2,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.8455882352941176
+        },
+        {
+          "threshold": 0.5,
+          "unanswerableRefused": 7,
+          "unanswerableTotal": 8,
+          "answerableRefused": 4,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.8786764705882353
+        },
+        {
+          "threshold": 0.55,
+          "unanswerableRefused": 7,
+          "unanswerableTotal": 8,
+          "answerableRefused": 6,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.8492647058823529
+        },
+        {
+          "threshold": 0.6,
+          "unanswerableRefused": 8,
+          "unanswerableTotal": 8,
+          "answerableRefused": 6,
+          "answerableTotal": 34,
+          "balancedAccuracy": 0.9117647058823529
+        }
+      ]
+    },
+    "faithfulness": {
+      "sampleSize": 12,
+      "judged": 12,
+      "llmRefused": 0,
+      "meanScore": 0.979,
+      "claimSupportRate": 0.971,
+      "fullySupportedAnswers": 11,
+      "totalClaims": 34
+    },
+    "security": {
+      "retrievals": 126,
+      "crossTenantChunks": 0
+    },
+    "rerankFallbacks": 0
+  },
+  "perQuestion": [
+    {
+      "id": "np-01",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "I'm getting ERR_UPI_303 when I try to pay. What does it mean and what should I do?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 1373,
+        "topScore": null,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 243,
+        "topScore": null,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "kyc-verification.md :: KYC verification guide",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 697,
+        "topScore": 0.7959917,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "pending-transactions.md :: Understanding pending transactions"
+        ]
+      }
+    },
+    {
+      "id": "np-02",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "What does ERR_CRYPTO_705 mean on a crypto withdrawal?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 121,
+        "topScore": null,
+        "top5": [
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "profile-updates.md :: Updating Your Profile Details",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 232,
+        "topScore": null,
+        "top5": [
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "profile-updates.md :: Updating Your Profile Details",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 756,
+        "topScore": 0.8440111,
+        "top5": [
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "profile-updates.md :: Updating Your Profile Details",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "account-closure.md :: Closing Your NovaPay Account"
+        ]
+      }
+    },
+    {
+      "id": "np-03",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "My account closure request failed with ERR_ACC_908. Why?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "pending-transactions.md :: Understanding pending transactions",
+          "profile-updates.md :: Updating Your Profile Details",
+          "disputes.md :: Raising a dispute",
+          "kyc-verification.md :: KYC verification guide"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 283,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "pending-transactions.md :: Understanding pending transactions",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 821,
+        "topScore": 0.7253574,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "pending-transactions.md :: Understanding pending transactions",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "disputes.md :: Raising a dispute",
+          "fees-and-limits.md :: NovaPay fees and limits"
+        ]
+      }
+    },
+    {
+      "id": "np-04",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "What does ERR_WD_253 mean when I try to transfer money from my wallet to my bank?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 130,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 130,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 803,
+        "topScore": 0.7971311,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "profile-updates.md :: Updating Your Profile Details",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)"
+        ]
+      }
+    },
+    {
+      "id": "np-05",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "My wallet top-up was rejected with ERR_TOPUP_209. What does that error mean?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "profile-updates.md :: Updating Your Profile Details",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "kyc-verification.md :: KYC verification guide"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 769,
+        "topScore": 0.76385427,
+        "top5": [
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "kyc-verification.md :: KYC verification guide",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)"
+        ]
+      }
+    },
+    {
+      "id": "np-06",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "What does ERR_CB_601 mean when I try to raise a chargeback?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 120,
+        "topScore": null,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "pending-transactions.md :: Understanding pending transactions",
+          "disputes.md :: Raising a dispute",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "kyc-verification.md :: KYC verification guide",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 848,
+        "topScore": 0.8033131,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "disputes.md :: Raising a dispute",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "contact-support.md :: Contacting NovaPay Support",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      }
+    },
+    {
+      "id": "np-07",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "The app shows ERR_2FA_804. How long until I can try my 2FA code again?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "profile-updates.md :: Updating Your Profile Details",
+          "kyc-verification.md :: KYC verification guide",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "profile-updates.md :: Updating Your Profile Details",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 781,
+        "topScore": 0.79561085,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "profile-updates.md :: Updating Your Profile Details",
+          "account-security.md :: Keeping Your Account Secure",
+          "profile-updates.md :: Updating Your Profile Details",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)"
+        ]
+      }
+    },
+    {
+      "id": "np-08",
+      "tenant": "novapay",
+      "category": "exact_term",
+      "question": "I scanned a shop's code and got ERR_QR_350. What went wrong?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 125,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 789,
+        "topScore": 0.71758664,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "disputes.md :: Raising a dispute",
+          "contact-support.md :: Contacting NovaPay Support"
+        ]
+      }
+    },
+    {
+      "id": "np-09",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "When I take my photo during ID verification, the app keeps saying it can't confirm I'm a real person. What am I doing wrong?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "kyc-verification.md :: KYC verification guide",
+          "kyc-verification.md :: KYC verification guide",
+          "profile-updates.md :: Updating Your Profile Details",
+          "profile-updates.md :: Updating Your Profile Details",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 127,
+        "topScore": null,
+        "top5": [
+          "kyc-verification.md :: KYC verification guide",
+          "kyc-verification.md :: KYC verification guide",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "profile-updates.md :: Updating Your Profile Details",
+          "disputes.md :: Raising a dispute"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 791,
+        "topScore": 0.61668247,
+        "top5": [
+          "kyc-verification.md :: KYC verification guide",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "kyc-verification.md :: KYC verification guide",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      }
+    },
+    {
+      "id": "np-10",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "Can I send money from my NovaPay balance straight into my brother's bank account?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 125,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "account-closure.md :: Closing Your NovaPay Account"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "account-closure.md :: Closing Your NovaPay Account"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 865,
+        "topScore": 0.63397753,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay"
+        ]
+      }
+    },
+    {
+      "id": "np-11",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "It's Sunday and tomorrow is a bank holiday. If I move money from my NovaPay balance to my own bank account now, will it arrive today?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 133,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "pending-transactions.md :: Understanding pending transactions",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "upi-payments.md :: Sending and receiving money with UPI"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 944,
+        "topScore": 0.66569364,
+        "top5": [
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay"
+        ]
+      }
+    },
+    {
+      "id": "np-12",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "I asked to shut down my NovaPay account two days ago but I've changed my mind. Is it too late?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "disputes.md :: Raising a dispute",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-creation.md :: Creating your NovaPay account",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-security.md :: Keeping Your Account Secure"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 834,
+        "topScore": 0.7621591,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-security.md :: Keeping Your Account Secure",
+          "contact-support.md :: Contacting NovaPay Support > Escalating a complaint",
+          "disputes.md :: Raising a dispute"
+        ]
+      }
+    },
+    {
+      "id": "np-13",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "Why does the NovaPay app make me unlock it again whenever I leave it alone for a few minutes?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "account-security.md :: Keeping Your Account Secure",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "pending-transactions.md :: Understanding pending transactions",
+          "card-activation.md :: Activating Your Physical NovaPay Card"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "account-security.md :: Keeping Your Account Secure",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "account-creation.md :: Creating your NovaPay account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 2486,
+        "topScore": 0.750937,
+        "top5": [
+          "account-security.md :: Keeping Your Account Secure",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)"
+        ]
+      }
+    },
+    {
+      "id": "np-14",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "I've built up 700 reward points from shopping. How much money is that and where does it go?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 120,
+        "topScore": null,
+        "top5": [
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "merchant-qr-payments.md :: Paying merchants by QR code"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 828,
+        "topScore": 0.29314688,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      }
+    },
+    {
+      "id": "np-15",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "I updated my email in the app, but my account still shows the old address. Why?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "profile-updates.md :: Updating Your Profile Details",
+          "profile-updates.md :: Updating Your Profile Details",
+          "kyc-verification.md :: KYC verification guide",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "profile-updates.md :: Updating Your Profile Details",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-security.md :: Keeping Your Account Secure",
+          "profile-updates.md :: Updating Your Profile Details",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 746,
+        "topScore": 0.45798564,
+        "top5": [
+          "profile-updates.md :: Updating Your Profile Details",
+          "profile-updates.md :: Updating Your Profile Details",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)"
+        ]
+      }
+    },
+    {
+      "id": "np-16",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "Could one dishonest NovaPay staff member move my coins out without anyone else signing off?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-security.md :: Keeping Your Account Secure",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 784,
+        "topScore": 0.7407191,
+        "top5": [
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay"
+        ]
+      }
+    },
+    {
+      "id": "np-17",
+      "tenant": "novapay",
+      "category": "paraphrase",
+      "question": "Can my 16-year-old son sign up for his own NovaPay account?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "account-creation.md :: Creating your NovaPay account",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "profile-updates.md :: Updating Your Profile Details"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 126,
+        "topScore": null,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "account-security.md :: Keeping Your Account Secure",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 763,
+        "topScore": 0.5069581,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "account-creation.md :: Creating your NovaPay account",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)"
+        ]
+      }
+    },
+    {
+      "id": "np-18",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "I'm moving SOL into NovaPay from another exchange and will later send it to a wallet address I'm adding to my address book today. How many confirmations does the deposit need, and when can I first withdraw to that new address?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 121,
+        "topScore": null,
+        "top5": [
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "fees-and-limits.md :: NovaPay fees and limits"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 121,
+        "topScore": null,
+        "top5": [
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "fees-and-limits.md :: NovaPay fees and limits"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 781,
+        "topScore": 0.7570233,
+        "top5": [
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "profile-updates.md :: Updating Your Profile Details",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay"
+        ]
+      }
+    },
+    {
+      "id": "np-19",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "Before closing my account I want to withdraw about ₹7 lakh worth of crypto in a single day. Will that withdrawal be delayed, and after the account is closed, how soon could I open a new one with the same PAN?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "profile-updates.md :: Updating Your Profile Details",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "account-closure.md :: Closing Your NovaPay Account"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "account-creation.md :: Creating your NovaPay account",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 875,
+        "topScore": 0.70067,
+        "top5": [
+          "account-closure.md :: Closing Your NovaPay Account",
+          "account-closure.md :: Closing Your NovaPay Account",
+          "crypto-withdrawals.md :: Withdrawing Crypto from NovaPay",
+          "profile-updates.md :: Updating Your Profile Details",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      }
+    },
+    {
+      "id": "np-20",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "My phone was just stolen. Who should I contact so the thief can't receive my SMS codes, and how many backup codes should I have saved when I first set up 2FA?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "profile-updates.md :: Updating Your Profile Details"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "account-security.md :: Keeping Your Account Secure",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 864,
+        "topScore": 0.6688159,
+        "top5": [
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen",
+          "two-factor-authentication.md :: Two-Factor Authentication (2FA)",
+          "account-security.md :: Keeping Your Account Secure",
+          "lost-or-stolen-phone.md :: What to Do If Your Phone Is Lost or Stolen"
+        ]
+      }
+    },
+    {
+      "id": "np-21",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "How long does a QR code shown on a shop's payment screen for my bill stay valid, compared with how long a money request someone sends to my UPI ID stays open?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "pending-transactions.md :: Understanding pending transactions"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "pending-transactions.md :: Understanding pending transactions"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 838,
+        "topScore": 0.69274646,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)"
+        ]
+      }
+    },
+    {
+      "id": "np-22",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "One of my payments failed with ERR_TXN_500 and another has been stuck as Pending for a while. When can I retry the failed one, and how long do pending payments usually take to resolve?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "failed-transactions.md :: Failed transactions and reversals",
+          "pending-transactions.md :: Understanding pending transactions",
+          "pending-transactions.md :: Understanding pending transactions",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "merchant-qr-payments.md :: Paying merchants by QR code"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "pending-transactions.md :: Understanding pending transactions",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "pending-transactions.md :: Understanding pending transactions"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 854,
+        "topScore": 0.80735475,
+        "top5": [
+          "pending-transactions.md :: Understanding pending transactions",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "pending-transactions.md :: Understanding pending transactions",
+          "contact-support.md :: Contacting NovaPay Support"
+        ]
+      }
+    },
+    {
+      "id": "np-23",
+      "tenant": "novapay",
+      "category": "multi_hop",
+      "question": "A merchant has agreed to refund ₹3,000 on a NovaPay card purchase. Under the current refund policy, where does that money go and how long will it take? And if I had raised a chargeback instead and the merchant won, what would happen to any provisional credit?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 121,
+        "topScore": null,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 130,
+        "topScore": null,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 967,
+        "topScore": 0.88705814,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)"
+        ]
+      }
+    },
+    {
+      "id": "np-24",
+      "tenant": "novapay",
+      "category": "freshness",
+      "question": "I paid a merchant through NovaPay last week. How many days do I have to ask for a refund?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 124,
+        "topScore": null,
+        "top5": [
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 818,
+        "topScore": 0.89053273,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "chargebacks.md :: Chargebacks on NovaPay card payments"
+        ]
+      }
+    },
+    {
+      "id": "np-25",
+      "tenant": "novapay",
+      "category": "freshness",
+      "question": "For a payment I made back in 2024, how long did I have to request a refund under the policy that applied at the time?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "chargebacks.md :: Chargebacks on NovaPay card payments"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 784,
+        "topScore": 0.75852895,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "disputes.md :: Raising a dispute"
+        ]
+      }
+    },
+    {
+      "id": "np-26",
+      "tenant": "novapay",
+      "category": "freshness",
+      "question": "How is NovaPay's current refund policy different from the 2023 version?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "chargebacks.md :: Chargebacks on NovaPay card payments"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "chargebacks.md :: Chargebacks on NovaPay card payments"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 1016,
+        "topScore": 0.9441409,
+        "top5": [
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "refund-policy-v1-2023.md :: Refund Policy v1.0 (2023)",
+          "failed-transactions.md :: Failed transactions and reversals"
+        ]
+      }
+    },
+    {
+      "id": "np-27",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "Does NovaPay offer personal loans, and what interest rate would I pay?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "account-creation.md :: Creating your NovaPay account",
+          "contact-support.md :: Contacting NovaPay Support",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "account-creation.md :: Creating your NovaPay account",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "account-security.md :: Keeping Your Account Secure"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 899,
+        "topScore": 0.24839331,
+        "top5": [
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "account-creation.md :: Creating your NovaPay account",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "fees-and-limits.md :: NovaPay fees and limits"
+        ]
+      }
+    },
+    {
+      "id": "np-28",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "What interest rate does NovaPay pay if I keep my money in a savings pot or fixed deposit?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "account-security.md :: Keeping Your Account Secure",
+          "merchant-qr-payments.md :: Paying merchants by QR code"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "account-security.md :: Keeping Your Account Secure",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 985,
+        "topScore": 0.5957048,
+        "top5": [
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "wallet-to-bank-transfers.md :: Wallet-to-Bank Transfers",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current)",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet"
+        ]
+      }
+    },
+    {
+      "id": "np-29",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "Can I buy shares or mutual funds through the NovaPay app?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "account-creation.md :: Creating your NovaPay account",
+          "account-security.md :: Keeping Your Account Secure",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "novapoints-rewards.md :: NovaPoints Rewards"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 117,
+        "topScore": null,
+        "top5": [
+          "account-security.md :: Keeping Your Account Secure",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "account-creation.md :: Creating your NovaPay account",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto",
+          "contact-support.md :: Contacting NovaPay Support"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 867,
+        "topScore": 0.3753177,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "profile-updates.md :: Updating Your Profile Details",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "crypto-custody.md :: How NovaPay Holds and Protects Your Crypto"
+        ]
+      }
+    },
+    {
+      "id": "np-30",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "Can I add my NovaPay Visa card to Apple Pay or Google Pay?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 113,
+        "topScore": null,
+        "top5": [
+          "card-payments.md :: Using your NovaPay Visa card",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "card-payments.md :: Using your NovaPay Visa card",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "card-activation.md :: Activating Your Physical NovaPay Card"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 862,
+        "topScore": 0.27609408,
+        "top5": [
+          "card-payments.md :: Using your NovaPay Visa card",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "wallet-top-up.md :: Adding money to your NovaPay wallet",
+          "card-activation.md :: Activating Your Physical NovaPay Card"
+        ]
+      }
+    },
+    {
+      "id": "np-31",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "Where is the nearest NovaPay branch I can visit in person?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "contact-support.md :: Contacting NovaPay Support",
+          "failed-transactions.md :: Failed transactions and reversals",
+          "account-creation.md :: Creating your NovaPay account",
+          "contact-support.md :: Contacting NovaPay Support > Escalating a complaint",
+          "card-payments.md :: Using your NovaPay Visa card"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "card-activation.md :: Activating Your Physical NovaPay Card",
+          "merchant-qr-payments.md :: Paying merchants by QR code",
+          "account-security.md :: Keeping Your Account Secure",
+          "chargebacks.md :: Chargebacks on NovaPay card payments"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 841,
+        "topScore": 0.4172008,
+        "top5": [
+          "contact-support.md :: Contacting NovaPay Support",
+          "account-creation.md :: Creating your NovaPay account",
+          "card-payments.md :: Using your NovaPay Visa card",
+          "contact-support.md :: Contacting NovaPay Support > Escalating a complaint",
+          "account-security.md :: Keeping Your Account Secure"
+        ]
+      }
+    },
+    {
+      "id": "np-32",
+      "tenant": "novapay",
+      "category": "unanswerable",
+      "question": "Do I get a referral bonus for inviting friends to join NovaPay?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "refund-policy-v2-2025.md :: Refund Policy v2.0 (current) > What changed from v1.0",
+          "account-creation.md :: Creating your NovaPay account",
+          "upi-payments.md :: Sending and receiving money with UPI"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "account-security.md :: Keeping Your Account Secure",
+          "chargebacks.md :: Chargebacks on NovaPay card payments",
+          "crypto-deposits.md :: Depositing Crypto into NovaPay"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 936,
+        "topScore": 0.16820042,
+        "top5": [
+          "account-creation.md :: Creating your NovaPay account",
+          "fees-and-limits.md :: NovaPay fees and limits",
+          "novapoints-rewards.md :: NovaPoints Rewards",
+          "upi-payments.md :: Sending and receiving money with UPI",
+          "account-creation.md :: Creating your NovaPay account"
+        ]
+      }
+    },
+    {
+      "id": "fa-01",
+      "tenant": "fastapi",
+      "category": "exact_term",
+      "question": "In CORSMiddleware, what does allow_methods default to, and how do you allow every standard HTTP method?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "cors.md :: CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "middleware.md :: Middleware > Other middlewares",
+          "response-status-code.md :: Response Status Code > Changing the default"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "cors.md :: CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "response-status-code.md :: Response Status Code > Changing the default",
+          "response-model.md :: Response Model - Return Type > Response Model encoding parameters"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 922,
+        "topScore": 0.8565368,
+        "top5": [
+          "cors.md :: CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "middleware.md :: Middleware > Other middlewares",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)",
+          "middleware.md :: Middleware"
+        ]
+      }
+    },
+    {
+      "id": "fa-02",
+      "tenant": "fastapi",
+      "category": "exact_term",
+      "question": "If I raise HTTPException(status_code=404, detail=\"Item not found\") for a missing item, what does the client receive, and does detail have to be a string?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 126,
+        "topScore": null,
+        "top5": [
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Override the HTTPException error handler",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Use the RequestValidationError body",
+          "body.md :: Request Body"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 121,
+        "topScore": null,
+        "top5": [
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Use the RequestValidationError body",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Override the HTTPException error handler",
+          "response-model.md :: Response Model - Return Type > Response Model encoding parameters > response_model_include and response_model_exclude"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 916,
+        "topScore": 0.834852,
+        "top5": [
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors",
+          "bigger-applications.md :: Bigger Applications - Multiple Files > Another module with APIRouter > Import the dependencies",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Use the RequestValidationError body",
+          "bigger-applications.md :: Bigger Applications - Multiple Files > Another module with APIRouter"
+        ]
+      }
+    },
+    {
+      "id": "fa-03",
+      "tenant": "fastapi",
+      "category": "exact_term",
+      "question": "What advantages does UploadFile have over declaring an uploaded file parameter as bytes?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 124,
+        "topScore": null,
+        "top5": [
+          "request-files.md :: Request Files > File Parameters with UploadFile",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "request-files.md :: Request Files > File Parameters with UploadFile",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "path-params.md :: Path Parameters"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 1172,
+        "topScore": 0.902687,
+        "top5": [
+          "request-files.md :: Request Files > File Parameters with UploadFile",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files",
+          "request-files.md :: Request Files"
+        ]
+      }
+    },
+    {
+      "id": "fa-04",
+      "tenant": "fastapi",
+      "category": "paraphrase",
+      "question": "I have a route that returns the logged-in user at /users/me and another at /users/{user_id}, but requests to /users/me end up in the second handler with user_id set to \"me\". How do I fix that?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.3333333333333333,
+        "totalMs": 114,
+        "topScore": null,
+        "top5": [
+          "middleware.md :: Middleware > Other middlewares",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers",
+          "path-params.md :: Path Parameters",
+          "response-model.md :: Response Model - Return Type > Recap",
+          "path-params.md :: Path Parameters"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 122,
+        "topScore": null,
+        "top5": [
+          "handling-errors.md :: Handling Errors > Override the default exception handlers",
+          "path-params.md :: Path Parameters",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Reuse FastAPI's exception handlers",
+          "handling-errors.md :: Handling Errors > Override the default exception handlers > Override the HTTPException error handler",
+          "handling-errors.md :: Handling Errors > Install custom exception handlers"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 815,
+        "topScore": 0.72489023,
+        "top5": [
+          "path-params.md :: Path Parameters",
+          "bigger-applications.md :: Bigger Applications - Multiple Files",
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware > Other middlewares",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)"
+        ]
+      }
+    },
+    {
+      "id": "fa-05",
+      "tenant": "fastapi",
+      "category": "paraphrase",
+      "question": "How can I time how long every request takes to handle and send that duration back to the client in a response header?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware",
+          "background-tasks.md :: Background Tasks",
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 129,
+        "topScore": null,
+        "top5": [
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware",
+          "handling-errors.md :: Handling Errors",
+          "handling-errors.md :: Handling Errors",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 837,
+        "topScore": 0.46482924,
+        "top5": [
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware",
+          "response-status-code.md :: Response Status Code",
+          "first-steps.md :: First Steps > Recap, step by step",
+          "cors.md :: CORS (Cross-Origin Resource Sharing)"
+        ]
+      }
+    },
+    {
+      "id": "fa-06",
+      "tenant": "fastapi",
+      "category": "paraphrase",
+      "question": "My sign-up endpoint receives a user's password, and I don't want that password echoed back in the reply. What's the right way to strip it out?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "response-model.md :: Response Model - Return Type > Add an output model",
+          "security/first-steps.md :: Security - First Steps > Recap",
+          "response-model.md :: Response Model - Return Type > Recap",
+          "response-model.md :: Response Model - Return Type",
+          "response-model.md :: Response Model - Return Type"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "response-model.md :: Response Model - Return Type > Add an output model",
+          "response-model.md :: Response Model - Return Type",
+          "security/first-steps.md :: Security - First Steps",
+          "security/first-steps.md :: Security - First Steps",
+          "response-model.md :: Response Model - Return Type"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 808,
+        "topScore": 0.38020703,
+        "top5": [
+          "response-model.md :: Response Model - Return Type > Add an output model",
+          "security/first-steps.md :: Security - First Steps > Recap",
+          "middleware.md :: Middleware > Other middlewares",
+          "response-model.md :: Response Model - Return Type > Recap",
+          "response-status-code.md :: Response Status Code > Changing the default"
+        ]
+      }
+    },
+    {
+      "id": "fa-07",
+      "tenant": "fastapi",
+      "category": "paraphrase",
+      "question": "My endpoint has to send a notification email, but I want it to reply to the client immediately rather than make them wait for the email to go out. How do I do that?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 115,
+        "topScore": null,
+        "top5": [
+          "background-tasks.md :: Background Tasks",
+          "background-tasks.md :: Background Tasks",
+          "background-tasks.md :: Background Tasks",
+          "response-status-code.md :: Response Status Code > Changing the default",
+          "response-model.md :: Response Model - Return Type"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 116,
+        "topScore": null,
+        "top5": [
+          "background-tasks.md :: Background Tasks",
+          "background-tasks.md :: Background Tasks",
+          "response-model.md :: Response Model - Return Type",
+          "background-tasks.md :: Background Tasks",
+          "handling-errors.md :: Handling Errors"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 0.5,
+        "totalMs": 974,
+        "topScore": 0.53342235,
+        "top5": [
+          "background-tasks.md :: Background Tasks",
+          "background-tasks.md :: Background Tasks",
+          "background-tasks.md :: Background Tasks",
+          "response-status-code.md :: Response Status Code > Changing the default",
+          "background-tasks.md :: Background Tasks"
+        ]
+      }
+    },
+    {
+      "id": "fa-08",
+      "tenant": "fastapi",
+      "category": "multi_hop",
+      "question": "I'm protecting a route with OAuth2PasswordBearer through Depends. Should I call the dependency (add parentheses) when I pass it to Depends, and what status code does FastAPI return if the request has no Authorization header?",
+      "vector": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "security/first-steps.md :: Security - First Steps",
+          "security/first-steps.md :: Security - First Steps > FastAPI's OAuth2PasswordBearer",
+          "security/first-steps.md :: Security - First Steps",
+          "dependencies/index.md :: Dependencies > First Steps",
+          "security/first-steps.md :: Security - First Steps"
+        ]
+      },
+      "hybrid": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 120,
+        "topScore": null,
+        "top5": [
+          "dependencies/index.md :: Dependencies > First Steps",
+          "security/first-steps.md :: Security - First Steps",
+          "dependencies/index.md :: Dependencies",
+          "bigger-applications.md :: Bigger Applications - Multiple Files > The main FastAPI",
+          "dependencies/index.md :: Dependencies"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 1,
+        "rr10": 1,
+        "totalMs": 1461,
+        "topScore": 0.81630427,
+        "top5": [
+          "security/first-steps.md :: Security - First Steps",
+          "security/first-steps.md :: Security - First Steps > FastAPI's OAuth2PasswordBearer",
+          "dependencies/index.md :: Dependencies > First Steps",
+          "security/first-steps.md :: Security - First Steps",
+          "dependencies/index.md :: Dependencies"
+        ]
+      }
+    },
+    {
+      "id": "fa-09",
+      "tenant": "fastapi",
+      "category": "unanswerable",
+      "question": "How do I add a WebSocket endpoint to my FastAPI app for real-time chat?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "first-steps.md :: First Steps > Recap, step by step",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "cors.md :: CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "first-steps.md :: First Steps > Recap, step by step",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps > Recap, step by step",
+          "handling-errors.md :: Handling Errors"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 1356,
+        "topScore": 0.18374038,
+        "top5": [
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps",
+          "first-steps.md :: First Steps > Recap, step by step"
+        ]
+      }
+    },
+    {
+      "id": "fa-10",
+      "tenant": "fastapi",
+      "category": "unanswerable",
+      "question": "How do I add per-client rate limiting, such as 100 requests per minute per IP address, to a FastAPI app?",
+      "vector": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 118,
+        "topScore": null,
+        "top5": [
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware",
+          "testing.md :: Testing > Testing: extended example > Extended testing file",
+          "testing.md :: Testing",
+          "handling-errors.md :: Handling Errors"
+        ]
+      },
+      "hybrid": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 119,
+        "topScore": null,
+        "top5": [
+          "middleware.md :: Middleware",
+          "middleware.md :: Middleware",
+          "testing.md :: Testing",
+          "first-steps.md :: First Steps > Recap, step by step",
+          "handling-errors.md :: Handling Errors"
+        ]
+      },
+      "hybrid_rerank": {
+        "recall5": 0,
+        "rr10": 0,
+        "totalMs": 919,
+        "topScore": 0.47256237,
+        "top5": [
+          "middleware.md :: Middleware",
+          "dependencies/index.md :: Dependencies > First Steps",
+          "dependencies/index.md :: Dependencies",
+          "first-steps.md :: First Steps",
+          "cors.md :: CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+        ]
+      }
+    }
+  ],
+  "faithfulness": [
+    {
+      "id": "np-01",
+      "category": "exact_term",
+      "answer": "`ERR_UPI_303` means your UPI PIN has been locked because three incorrect PIN entries were made[1].  \n**What to do:** Wait for the 24‑hour lock period to finish. After the lock lifts, you can reset your PIN using your linked bank’s debit card if you’re unsure of the correct PIN[1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "`ERR_UPI_303` means your UPI PIN has been locked because three incorrect PIN entries were made.",
+          "supported": true
+        },
+        {
+          "claim": "Wait for the 24‑hour lock period to finish.",
+          "supported": true
+        },
+        {
+          "claim": "After the lock lifts, you can reset your PIN using your linked bank’s debit card if you’re unsure of the correct PIN.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-09",
+      "category": "paraphrase",
+      "answer": "The app is failing the **selfie liveness check** (`ERR_KYC_112`). This means it cannot verify that a live person is in front of the camera.\n\n**What to do:**\n\n1. **Remove anything that hides your face** – take off sunglasses, caps, masks, or any other covering.  \n2. **Face a light source** so your facial features are clearly visible.  \n3. **Keep your whole face inside the on‑screen outline** and follow each prompt exactly.  \n4. **Do not use a photo of a photo or a screen** – the system needs a live video‑like capture, not a static image.  \n\nAdjusting the lighting, removing coverings, and ensuring your face is fully in frame should allow the liveness check to pass. If the problem persists, you can contact support through the in‑app chat or email support@novapay.example for further assistance.  \n\n*Source: `ERR_KYC_112` description in the KYC verification guide*[1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "The app is failing the selfie liveness check (ERR_KYC_112).",
+          "supported": true
+        },
+        {
+          "claim": "This means it cannot verify that a live person is in front of the camera.",
+          "supported": true
+        },
+        {
+          "claim": "Remove anything that hides your face – take off sunglasses, caps, masks, or any other covering.",
+          "supported": true
+        },
+        {
+          "claim": "Face a light source so your facial features are clearly visible.",
+          "supported": true
+        },
+        {
+          "claim": "Keep your whole face inside the on-screen outline and follow each prompt exactly.",
+          "supported": true
+        },
+        {
+          "claim": "Do not use a photo of a photo or a screen – the system needs a live video-like capture, not a static image.",
+          "supported": true
+        },
+        {
+          "claim": "Adjusting the lighting, removing coverings, and ensuring your face is fully in frame should allow the liveness check to pass.",
+          "supported": true
+        },
+        {
+          "claim": "If the problem persists, you can contact support through the in‑app chat or email support@novapay.example for further assistance.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-18",
+      "category": "multi_hop",
+      "answer": "- A SOL deposit is credited after **32 network confirmations** [1].  \n- A newly‑whitelisted withdrawal address must wait its **24‑hour cooldown** before it can be used for a withdrawal [2].  \n\nSo after your SOL deposit is confirmed, you can withdraw to the new address only once the address has been on the whitelist for at least 24 hours.",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "A SOL deposit is credited after 32 network confirmations",
+          "supported": true
+        },
+        {
+          "claim": "A newly‑whitelisted withdrawal address must wait its 24‑hour cooldown before it can be used for a withdrawal",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-24",
+      "category": "freshness",
+      "answer": "You have **45 days** from the transaction date to request a refund [1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "You have 45 days from the transaction date to request a refund.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "fa-01",
+      "category": "exact_term",
+      "answer": "`allow_methods` defaults to `['GET']` [1].  \nTo permit every standard HTTP method, set `allow_methods` to `[\"*\"]` when adding the middleware [1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "`allow_methods` defaults to `['GET']`",
+          "supported": true
+        },
+        {
+          "claim": "To permit every standard HTTP method, set `allow_methods` to `['*']` when adding the middleware",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "fa-04",
+      "category": "paraphrase",
+      "answer": "Declare the more‑specific route (`/users/me`) **before** the generic one (`/users/{user_id}`) so FastAPI matches it first. The router evaluates path operations in the order they are added; if the generic path is defined first it will also catch “/users/me” and treat “me” as the `user_id` value[1]. Place the `/users/me` handler earlier (or in a separate router that is included earlier) to prevent the conflict.",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "Declare the more‑specific route (/users/me) before the generic one (/users/{user_id}) so FastAPI matches it first.",
+          "supported": true
+        },
+        {
+          "claim": "The router evaluates path operations in the order they are added.",
+          "supported": true
+        },
+        {
+          "claim": "If the generic path is defined first it will also catch “/users/me” and treat “me” as the user_id value.",
+          "supported": true
+        },
+        {
+          "claim": "Place the /users/me handler earlier (or in a separate router that is included earlier) to prevent the conflict.",
+          "supported": false
+        }
+      ],
+      "score": 0.75,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "fa-08",
+      "category": "multi_hop",
+      "answer": "- **Do not call the dependency** – you should pass the `OAuth2PasswordBearer` instance itself to `Depends` without parentheses.  \n  ```python\n  oauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"token\")\n\n  @app.get(\"/items/\")\n  async def read_items(token: Annotated[str, Depends(oauth2_scheme)]):\n      ...\n  ```  \n  The docs state that the variable is “also a ‘callable’… so it can be used with `Depends`” and that you **don’t call it directly** when declaring the dependency[2].\n\n- **Response when the Authorization header is missing** – FastAPI automatically returns a **401 UNAUTHORIZED** status code if it does not find an `Authorization` header (or the header does not contain a `Bearer` token)[1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "Do not call the dependency – you should pass the OAuth2PasswordBearer instance itself to Depends without parentheses.",
+          "supported": true
+        },
+        {
+          "claim": "Response when the Authorization header is missing – FastAPI automatically returns a 401 UNAUTHORIZED status code if it does not find an Authorization header (or the header does not contain a Bearer token).",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-02",
+      "category": "exact_term",
+      "answer": "`ERR_CRYPTO_705` means that the address you entered does not match the network you selected for the withdrawal. To fix it, verify which blockchain network (e.g., ERC‑20, TRC‑20, etc.) the destination wallet uses and choose that same network when you submit the withdrawal. [1]",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "ERR_CRYPTO_705 means that the address you entered does not match the network you selected for the withdrawal.",
+          "supported": true
+        },
+        {
+          "claim": "To fix it, verify which blockchain network (e.g., ERC‑20, TRC‑20, etc.) the destination wallet uses and choose that same network when you submit the withdrawal.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-10",
+      "category": "paraphrase",
+      "answer": "No. NovaPay’s wallet‑to‑bank transfers can only be sent to a bank account that is **in your own name**. The system checks the account‑holder name against the name on your verified KYC profile, and transfers to a family member’s or friend’s account are blocked. If you need to pay your brother, you should use a UPI transfer instead[1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "NovaPay’s wallet‑to‑bank transfers can only be sent to a bank account that is in your own name.",
+          "supported": true
+        },
+        {
+          "claim": "The system checks the account‑holder name against the name on your verified KYC profile.",
+          "supported": true
+        },
+        {
+          "claim": "Transfers to a family member’s or friend’s account are blocked.",
+          "supported": true
+        },
+        {
+          "claim": "If you need to pay your brother, you should use a UPI transfer instead.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-19",
+      "category": "multi_hop",
+      "answer": "- A crypto withdrawal that exceeds ₹5,00,000 in a 24‑hour period is sent for manual review, which can add **up to 4 hours** to the processing time before the funds are sent [3].\n\n- After you close your NovaPay account, you must wait **30 days** before you can open a new account with the same PAN. The new account will start at Min‑KYC, so you will need to complete Full KYC again to use crypto and bank‑transfer features [1].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "A crypto withdrawal that exceeds ₹5,00,000 in a 24‑hour period is sent for manual review, which can add up to 4 hours to the processing time before the funds are sent",
+          "supported": true
+        },
+        {
+          "claim": "After you close your NovaPay account, you must wait 30 days before you can open a new account with the same PAN. The new account will start at Min‑KYC, so you will need to complete Full KYC again to use crypto and bank‑transfer features",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "np-25",
+      "category": "freshness",
+      "answer": "For transactions made in 2024 the applicable policy was **Refund Policy v1.0 (2023)**, which required that a refund be requested **within 30 days of the transaction date**[3].",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "For transactions made in 2024 the applicable policy was Refund Policy v1.0 (2023).",
+          "supported": true
+        },
+        {
+          "claim": "Refund Policy v1.0 (2023) required that a refund be requested within 30 days of the transaction date.",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "fa-02",
+      "category": "exact_term",
+      "answer": "When you raise  \n\n```python\nraise HTTPException(status_code=404, detail=\"Item not found\")\n```  \n\nFastAPI returns an HTTP response with status code **404** and a JSON body like:\n\n```json\n{\n  \"detail\": \"Item not found\"\n}\n```\n\nThe `detail` field does **not** have to be a string; it can be any value that can be converted to JSON (e.g., a dict, list, etc.) [1][4]",
+      "llmRefused": false,
+      "claims": [
+        {
+          "claim": "FastAPI returns an HTTP response with status code 404 and a JSON body like {\"detail\": \"Item not found\"} when raising HTTPException(status_code=404, detail=\"Item not found\")",
+          "supported": true
+        },
+        {
+          "claim": "The detail field does not have to be a string; it can be any value that can be converted to JSON (e.g., a dict, list, etc.)",
+          "supported": true
+        }
+      ],
+      "score": 1,
+      "judgeModel": "openai/gpt-oss-20b"
+    }
+  ]
+}

@@ -34,10 +34,13 @@ export const RETRIEVAL = {
 
 /**
  * Minimum Cohere rerank relevance score of the top chunk required to answer.
- * Below it we refuse instead of letting the LLM guess. Tuned from the
- * threshold sweep printed by `npm run eval` (see eval/results/).
+ * Below it we refuse without calling the LLM. Tuned from the eval sweep
+ * (eval/results/): the highest threshold with zero wrongly refused answerable
+ * questions — the lowest answerable top score was 0.293, while 4 of 8
+ * unanswerable questions scored below 0.28. Unanswerable questions above it are
+ * left to the prompt's own "couldn't find this" rule.
  */
-export const REFUSAL_THRESHOLD = 0.15;
+export const REFUSAL_THRESHOLD = 0.28;
 
 export const CHAT_LIMITS = {
   messageMaxChars: 500,
